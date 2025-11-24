@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taquin La Plateforme_</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Jeu du Taquin - La Plateforme_</h1>
+
+    <div id="taquin"></div>
+
+    <p id="message"></p>
+
+    <button id="restart" style="display:none;">Recommencer</button>
+
+    <script>
+        let images = [
+            "img/1.jpg",
+            "img/2.jpg",
+            "img/3.jpg",
+            "img/4.jpg",
+            "img/5.jpg",
+            "img/6.jpg",
+            "img/7.jpg",
+            "img/8.jpg",
+            "vide"
+        ];
+
+        let taquin = document.getElementById("taquin");
+        let message = document.getElementById("message");
+        let restart = document.getElementById("restart");
+
+        let tableau = [];
+
+        function melangerTableau() {
+            do {
+                tableau = [...images].sort(() => Math.random() - 0.5);// Mélange les images
+            } while (!estSolvable(tableau));// Vérifie si le mélange est solvable
+        }
+
+        function estSolvable(tab) {
+            let inv = 0;// compteur d'inversions
+            let arr = tab.filter(v => v !== "vide");// retire la case vide
+
+            for (let i = 0; i < arr.length; i++) {
+                for (let j = i + 1; j < arr.length; j++) {// compare chaque paire d'éléments
+                    if (arr[i] > arr[j]) inv++;// incrémente le compteur si une inversion est trouvée
+                }
+            }
+            return inv % 2 === 0;// un nombre pair d'inversions signifie que le taquin est solvable
+        }
+
+        function afficherTaquin() {
+            taquin.innerHTML = "";// vide le conteneur du taquin
+
+            tableau.forEach((img, index) => {
+                let div = document.createElement("div");// crée une nouvelle case
+                div.classList.add("case");
+
+                if (img === "vide") {
+                    div.classList.add("vide");// ajoute une classe spéciale pour la case vide
+                } else {
+                    div.style.backgroundImage = `url(${img})`;
+                    div.addEventListener("click", () => deplacerCase(index));// ajoute un écoute d'événement pour déplacer la case
+                }
+
+                taquin.appendChild(div);// ajoute chaque case au taquin
+            });
+        }
+
+        function deplacerCase(index) {
+            if (message.textContent === "Vous avez gagné !") return;
+
+            let vide = tableau.indexOf("vide");
+
+            let voisins = [
+                vide - 1, vide + 1,
+                vide - 3, vide + 3
+            ];
+
+            if (voisins.includes(index)) {
+                [tableau[index], tableau[vide]] = [tableau[vide], tableau[index]];// échange la case cliquée avec la case vide
+                afficherTaquin();// met à jour l'affichage du taquin
+                verifierVictoire();// vérifie si le joueur a gagné
+            }
+        }
+
+        function verifierVictoire() {
+            if (JSON.stringify(tableau) === JSON.stringify(images)) {
+                message.style.color = "green";
+                message.textContent = "Vous avez gagné !";
+                restart.style.display = "inline-block";
+            }
+        }
+
+        restart.addEventListener("click", () => {
+            message.textContent = "";
+            restart.style.display = "none";
+            demarrer();// recommence le jeu
+        });
+
+        function demarrer() {
+            melangerTableau();
+            afficherTaquin();// affiche le taquin mélangé
+        }
+
+        demarrer();
+
+    </script>
+</body>
+
+</html>

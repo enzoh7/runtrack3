@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            transition: all 0.3s ease;
+        }
+
+        body.activated {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        body.activated * {
+            color: white;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: gold;
+            pointer-events: none;
+            animation: fall 3s ease-in forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // Code Konami: ↑ ↑ ↓ ↓ ← → ← → B A
+        let konamiCode = [
+            "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
+            "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight",
+            "b", "a"
+        ];
+
+        let konamiIndex = 0;
+
+        document.addEventListener("keydown", function(event) {// écoute les événements de touche enfoncée
+            if (event.key === konamiCode[konamiIndex]) {// compare la touche enfoncée avec la séquence Konami
+                konamiIndex++;
+
+                if (konamiIndex === konamiCode.length) {
+                    activateKonami();
+                    konamiIndex = 0;// réinitialise l'index après avoir activé le code Konami
+                }
+            } else {
+                konamiIndex = 0;
+            }
+        });
+
+        function activateKonami() {
+            let body = document.body;// sélection de l'élément body
+            body.classList.toggle("activated");
+
+            // Créer des confettis
+            for (let i = 0; i < 50; i++) {// génère 50 confettis
+                let confetti = document.createElement("div");// crée un nouvel élément div
+                confetti.classList.add("confetti");// ajoute la classe confetti
+                confetti.style.left = Math.random() * window.innerWidth + "px";// position horizontale aléatoire
+                confetti.style.top = "-10px";// position verticale initiale au-dessus de la fenêtre
+                confetti.style.backgroundColor = ["gold", "cyan", "lime", "pink", "orange"][Math.floor(Math.random() * 5)];// couleur aléatoire
+                document.body.appendChild(confetti);// ajoute le confetti au body
+
+                setTimeout(() => confetti.remove(), 3000);// supprime le confetti après 3 secondes
+            }
+        }
+    </script>
+</body>
+
+</html>

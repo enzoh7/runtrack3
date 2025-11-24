@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="button">Afficher citation</button>
+    <script>
+        //Récupération bouton 
+        let button = document.getElementById("button");
+        button.addEventListener("click", function() {
+            fetch("expression.txt")
+            // Recupération du contenu du fichier expression.txt
+            .then(response => response.text())
+            //quand la récupération est faite, on ajoute le contenu dans un paragraphe
+            .then(data=>{
+                //je crée ensuite un p et mets le texte récupéré dedans
+                let p = document.createElement("p");
+                    p.textContent = data;
+                document.body.appendChild(p);
+            })
+            .catch(error => console.log("Erreur : " + error));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function estPremier(nombre) {
+            if (nombre <= 1) return false;
+            
+            // 2 = seul nombre premier pair
+            if (nombre === 2) return true;
+            
+            // Si le nombre est pair, il n'est pas premier
+            if (nombre % 2 === 0) return false;
+            
+            // Vérifier les diviseurs impairs jusqu'à la racine carrée
+            for (let i = 3; i <= Math.sqrt(nombre); i += 2) {
+                if (nombre % i === 0) return false;
+            }
+            
+            return true;
+        }
+
+        function sommenombrespremiers(a, b) {
+            // Vérification si les deux sont des nombres premiers
+            if (estPremier(a) && estPremier(b)) {
+                return a + b;
+            } else {
+                return false;
+            }
+        }
+
+    </script>
+</body>
+</html>

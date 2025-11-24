@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <textarea id="keylogger"></textarea>
+
+    <script>
+        document.addEventListener("keydown", function(event) {
+            let letter = event.key;
+            let textarea = document.getElementById("keylogger");
+            
+            // Vérifier si c'est une lettre (a-z ou A-Z)
+            if (/^[a-zA-Z]$/.test(letter)) {
+                // Vérifier si le focus est dans le textarea
+                if (document.activeElement === textarea) {
+                    // Ajouter la lettre deux fois si focus dans textarea
+                    textarea.value += letter + letter;
+                } else {
+                    // Ajouter la lettre une fois
+                    textarea.value += letter;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

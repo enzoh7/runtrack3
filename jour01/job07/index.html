@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function jourtravaille(date) {
+        const joursfériés2020 = [
+            "1 janvier",   
+            "10 avril",
+            "13 avril",
+            "1 mai",
+            "8 mai",
+            "21 mai",
+            "1 juin",
+            "14 juillet",
+        ];
+        const jour = date.getDate();
+        const mois = date.getMonth() + 1;
+        const annee = date.getFullYear();
+        const jourSemaine = date.getDay();
+
+        let jourférié = false;
+        for (let f of joursfériés2020) {
+            const [fJour, fMois] = f.split(" ");
+            if (parseInt(fJour) === jour && getMonthNumber(fMois) === mois) {
+                jourférié = true;
+                break;
+            }
+        }
+        if (jourférié) {
+
+        
+            console.log(`Le ${jour}/${mois}/${annee} est un jour férié`);
+
+        } else if (jourSemaine === 0 || jourSemaine === 6) {
+        // 0 = dimanche, 6 = samedi
+
+            console.log(`Non, ${jour} ${mois} ${annee} est un week-end`);
+
+        } else {
+
+            console.log(`Oui, ${jour} ${mois} ${annee} est un jour travaillé`);
+            
+        }
+    }
+    </script>
+</body>
+</html>

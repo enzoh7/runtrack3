@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <h1>Filtrer les Pokémons</h1>
+
+    <form id="form">
+        <input type="text" id="id" placeholder="id">
+        <input type="text" id="name" placeholder="nom">
+
+        <select id="type">
+            <option value="">-- type --</option>
+            <option value="grass">Grass</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="electric">Electric</option>
+            <option value="bug">Bug</option>
+            <option value="poison">Poison</option>
+            <option value="normal">Normal</option>
+            <!-- Ajoute d'autres types selon ton fichier -->
+        </select>
+
+        <input type="button" id="filterBtn" value="Filtrer">
+    </form>
+
+    <div id="resultats"></div>
+
+    <script>
+        document.getElementById("filterBtn").addEventListener("click", function () {
+
+            let id = document.getElementById("id").value.trim();
+            let name = document.getElementById("name").value.trim();
+            let type = document.getElementById("type").value;
+
+            // Récupération du JSON
+            fetch("pokemon.json")
+                .then(response => response.json())// transforme la réponse en JSON
+                .then(data => {// travaille avec les données JSON
+
+                    let pokemons = data;
+
+                    // Filtrage 
+                    let resultat = pokemons.filter(p => {
+
+                        let ok = true;
+
+                        if (id !== "") {
+                            ok = ok && p.id == id;// comparaison en valeur
+                        }
+
+                        if (name !== "") {
+                            ok = ok && p.name.toLowerCase().includes(name.toLowerCase());// comparaison insensible à la casse
+                        }
+
+                        if (type !== "") {
+                            ok = ok && p.type === type;// comparaison exacte
+                        }
+
+                        return ok;
+                    });
+
+                    // Affichage
+                    let zone = document.getElementById("resultats");
+                    zone.innerHTML = ""; // vide 
+
+                    if (resultat.length === 0) {
+                        zone.innerHTML = "<p>Aucun Pokémon trouvé.</p>";
+                    } else {
+                        resultat.forEach(p => {
+                            zone.innerHTML += `<p><strong>${p.id}</strong> - ${p.name} (${p.type})</p>`;// affiche chaque Pokémon trouvé
+                        });
+                    }
+
+                })
+                .catch(error => console.log("Erreur : " + error));
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <footer></footer>
+
+    <script>
+        window.addEventListener("scroll", function() {
+            let scrollTop = window.scrollY;// distance en pixels depuis le haut de la page
+            let docHeight = document.documentElement.scrollHeight - window.innerHeight;// hauteur totale du document moins la hauteur de la fenêtre
+            let scrollPercent = (scrollTop / docHeight) * 100;// pourcentage de défilement
+            let red = Math.floor((scrollPercent / 100) * 255);// composante rouge basée sur le pourcentage de défilement
+            let blue = Math.floor((1 - (scrollPercent / 100)) * 255);// composante bleue basée sur le pourcentage de défilement inversé
+            
+            let footer = document.querySelector("footer");// sélection de l'élément footer
+            footer.style.backgroundColor = "rgb(" + red + ", 0, " + blue + ")";// mise à jour de la couleur de fond du footer
+        });
+    </script>
+</body>
+
+</html>

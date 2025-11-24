@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="btn-melanger">Mélanger</button>
+    <h3>Images mélangées :</h3>
+    <div id="source" class="conteneur-images">
+        <img src="arc1.png" id="img1" alt="Piece 1">
+        <img src="arc2.png" id="img2" alt="Piece 2">
+        <img src="arc3.png" id="img3" alt="Piece 3">
+        <img src="arc4.png" id="img4" alt="Piece 4">
+        <img src="arc5.png" id="img5" alt="Piece 5">
+        <img src="arc6.png" id="img6" alt="Piece 6">
+    </div>
+
+    <h3>Reconstituez l'arc-en-ciel :</h3>
+    <div id="cible" class="conteneur-images">
+    </div>
+    <script>
+        const btnMelanger = document.getElementById("btn-melanger");
+        const source = document.getElementById("source");// conteneur source
+        const cible = document.getElementById("cible");
+
+        btnMelanger.addEventListener("click", () => {
+            // Récupérer toutes les images du conteneur source
+            const images = Array.from(source.getElementsByTagName("img"));
+
+            // Mélanger les images
+            for (let i = images.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [images[i], images[j]] = [images[j], images[i]];
+            }
+
+            // Vider le conteneur cible avant d'ajouter les images mélangées
+            cible.innerHTML = "";
+
+            // Ajouter les images mélangées au conteneur cible
+            images.forEach(img => {
+                cible.appendChild(img);
+            });
+        });
+    </script>
+</body>
+
+</html>

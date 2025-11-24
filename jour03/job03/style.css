@@ -1,0 +1,39 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 40px;
+}
+
+#taquin {
+    width: 300px;
+    height: 300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.case {
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    border: 1px solid #333;
+    cursor: pointer;
+}
+
+.vide {
+    background: #eee;
+    cursor: default;
+}
+
+#message {
+    font-size: 22px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#restart {
+    margin-top: 20px;
+    padding: 10px 20px;
+}

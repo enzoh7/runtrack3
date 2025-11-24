@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <article id="citation">"La vie a beaucoup plus d’imagination que nous”.</article>
+
+    <button id="button">Afficher la citation</button>
+    <script>
+        function citation() {
+            let article = document.getElementById("citation");// Récupérer l'élément article
+            let texte = article.textContent;            // Récupérer le texte de l'article
+
+            console.log(texte);
+        }
+
+        let bouton = document.getElementById("button");
+
+        bouton.addEventListener("click", citation);// Ajout ecout au click du bouton
+    </script>
+</body>
+
+</html>

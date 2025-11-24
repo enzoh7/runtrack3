@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn-afficher">Afficher</button>
+    <button id="btn-cacher">Cacher</button>
+    <p id="citation" style="display:none;"></p>
+    <script>
+        const boutonAfficher = document.getElementById("btn-afficher");// sélection du bouton afficher
+        const boutonCacher = document.getElementById("btn-cacher");
+        const paragrapheCitation = document.getElementById("citation");
+        const citationTexte = "Les logiciels et les cathédrales, c'est un peu la même chose - d'abord on les construit, ensuite on prie.";// texte de la citation
+
+
+        boutonAfficher.addEventListener("click", () => {// écoute clic sur bouton afficher
+
+            paragrapheCitation.textContent = citationTexte;// ajoute le texte de la citation au paragraphe
+
+            paragrapheCitation.style.display = "block"; // rend le paragraphe visible
+        });
+
+        boutonCacher.addEventListener("click", () => {
+
+            paragrapheCitation.style.display = "none";// rend le paragraphe invisible
+        });
+    </script>
+</body>
+</html>

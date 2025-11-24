@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="button">Afficher/Masquer</button>
+
+    <script>
+        function showhide() {
+            let article = document.querySelector("article");// recherche de l'élément article
+            
+            if (article) {
+                article.remove();
+            } else {
+                let newArticle = document.createElement("article");// création d'un nouvel élément article
+                newArticle.textContent = "L'important n'est pas la chute, mais l'atterrissage.";// ajout du texte à l'article
+                document.body.appendChild(newArticle);// ajout de l'article au body
+            }
+        }
+
+        let bouton = document.getElementById("button");// récupération du bouton
+        bouton.addEventListener("click", showhide);// ajout ecoute évènement au clic du bouton 
+    </script>
+</body>
+
+</html>
